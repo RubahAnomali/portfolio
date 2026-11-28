@@ -142,7 +142,7 @@ export const roster: RosterEntry[] = [
     blurb: 'Shaders, real-time graphics and game mechanics.',
     bio: [
       'Real-time WebGL graphics, shaders and game mechanics are where I spend most of my free time.',
-      'Six games you can play in the browser so far: tactical, action, 3D, physics, network stealth and a Unity soulslike, all drawn procedurally with synthesised audio.',
+      'Six games so far, five of them playable in the browser: tactical, action, 3D, physics and network stealth, all drawn procedurally with synthesised audio. The sixth is a Unity soulslike for Windows.',
     ],
     stats: [{ label: 'Game Dev & WebGL', value: 85 }],
   },
