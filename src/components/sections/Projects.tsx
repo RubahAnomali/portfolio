@@ -76,12 +76,15 @@ function Projects() {
             ))}
           </ul>
           <p className="car-links">
-            {cur.links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noreferrer">
-                {l.label}
-                <span className="sr-only"> — {cur.title} (opens in a new tab)</span> <ArrowUpRight />
-              </a>
-            ))}
+            {cur.links.map((l) => {
+              const opensNewTab = !l.href.startsWith('#')
+              return (
+                <a key={l.label} href={l.href} target={opensNewTab ? '_blank' : undefined} rel={opensNewTab ? 'noreferrer' : undefined}>
+                  {l.label}
+                  <span className="sr-only"> — {cur.title}{opensNewTab && ' (opens in a new tab)'}</span> <ArrowUpRight />
+                </a>
+              )
+            })}
           </p>
           {isPlayable(cur) && <p className="play-note">Needs a keyboard. Best on a computer.</p>}
         </div>

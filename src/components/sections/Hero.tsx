@@ -1,18 +1,19 @@
 import { memo, useEffect, useState } from 'react'
-import { isFeatured, profile, projects as allProjects } from '../../data/site'
+import { drownedBell, isFeatured, isPlayable, profile, projects as allProjects } from '../../data/site'
 import Clip from '../Clip'
 import Slide from '../Slide'
 
 /** Crossfade length in ms; keep in step with the hero-clip-in / hero-clip-out animations in index.css. */
 const FADE = 900
 const noop = () => undefined
-/** The hero features the playable games; other projects (such as the security tool) only appear in the Projects slide. */
+/** The hero features the browser games and the flagship Unity project. */
 const projects = allProjects.filter(isFeatured)
 
 function Hero() {
   const [i, setI] = useState(0)
   const [out, setOut] = useState<number | null>(null) // the game whose clip is still fading out
   const p = projects[i]
+  const opensNewTab = !p.links[0].href.startsWith('#')
   const show = (n: number) => {
     if (n === i) return
     setOut(i)
@@ -70,10 +71,10 @@ function Hero() {
           </a>
         )}
         <div className="store-row">
-          <a className="store store-sm" href="#projects">
+          <a className="store store-sm" href={`#${drownedBell.id}`}>
             <span>
-              <small>Play in browser</small>
-              <strong>My Games</strong>
+              <small>{drownedBell.label}</small>
+              <strong>{drownedBell.title}</strong>
             </span>
           </a>
           <a className="store store-sm" href={`https://github.com/${profile.githubUser}`} target="_blank" rel="noreferrer">
@@ -88,7 +89,7 @@ function Hero() {
 
       <div className="hero-logo enter" data-enter="right" style={{ ['--i' as string]: 2 }}>
         <div className="pv-tabs" role="group" aria-label="Featured game">
-          <p>Play</p>
+          <p>Games</p>
           {projects.map((g, n) => {
             const num = String(n + 1).padStart(3, '0')
             return (
@@ -106,11 +107,11 @@ function Hero() {
           })}
         </div>
         <p className="logo-word">{p.title}</p>
-        <a className="hero-play" href={p.links[0].href} target="_blank" rel="noreferrer">
-          {p.links[0].label} now <span aria-hidden="true">›</span>
-          <span className="sr-only"> {p.title} (opens in a new tab)</span>
+        <a className="hero-play" href={p.links[0].href} target={opensNewTab ? '_blank' : undefined} rel={opensNewTab ? 'noreferrer' : undefined}>
+          {isPlayable(p) ? 'Play now' : p.links[0].label} <span aria-hidden="true">›</span>
+          <span className="sr-only"> {p.title}{opensNewTab && ' (opens in a new tab)'}</span>
         </a>
-        <span className="play-note">Needs a keyboard. Best on a computer.</span>
+        {isPlayable(p) && <span className="play-note">Needs a keyboard. Best on a computer.</span>}
       </div>
     </Slide>
   )

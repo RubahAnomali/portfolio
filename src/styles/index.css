@@ -2754,3 +2754,87 @@ html.is-moving .hero-bands span::after {
     will-change: transform;
   }
 }
+
+/* ---------- Featured game case study ---------- */
+.case-study {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.case-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.case-kicker,
+.case-platform {
+  font-family: var(--mono);
+  color: var(--ink-soft);
+}
+.case-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.case-title {
+  font: 700 clamp(2.7rem, 7vw, 6rem) / 1.03 var(--display);
+  margin-block: 0.2em;
+}
+.case-platform {
+  margin-bottom: 0.8rem;
+}
+.case-source {
+  display: inline-flex;
+  gap: 0.5em;
+  padding-block: 0.6rem;
+  margin-top: 0.45rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.case-study img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--night);
+  border: 1px solid var(--ink-soft);
+}
+.case-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.case-highlights h3 {
+  font: 500 1.35rem / 1.2 var(--display);
+  margin-block: 0.65rem 0.4rem;
+}
+.case-highlights p,
+.case-playtest {
+  color: var(--ink-soft);
+}
+.case-playtest {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 0.85rem;
+}
+@media (max-width: 720px) {
+  .case-lead,
+  .case-highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-highlights {
+    gap: 1.6rem;
+  }
+}
+
+@media (961px <= width <= 1150px) {
+  .nav {
+    padding-inline: 1.6rem;
+  }
+  .nav nav a {
+    margin-inline: 0.55rem;
+    font-size: 1rem;
+  }
+}

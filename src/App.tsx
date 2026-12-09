@@ -5,6 +5,7 @@ import Loader from './components/Loader'
 import Nav from './components/Nav'
 import About from './components/sections/About'
 import Contact from './components/sections/Contact'
+import DrownedBell from './components/sections/DrownedBell'
 import Gallery from './components/sections/Gallery'
 import Hero from './components/sections/Hero'
 import Journey from './components/sections/Journey'
@@ -41,6 +42,7 @@ export default function App() {
         <div id="flow" className="page-flow">
         <main id="main">
           <Hero />
+          <DrownedBell />
           <About />
           <Updates />
           <Skills />

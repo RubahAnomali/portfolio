@@ -168,6 +168,7 @@ export const features = { gallery: true }
 
 const allNavItems: NavItem[] = [
   { id: 'home', label: 'Home' },
+  { id: 'drowned-bell', label: 'Case Study' },
   { id: 'about', label: 'About' },
   { id: 'updates', label: 'Updates' },
   { id: 'skills', label: 'Skills' },
@@ -177,6 +178,38 @@ const allNavItems: NavItem[] = [
   { id: 'contact', label: 'Contact' },
 ]
 export const navItems: NavItem[] = allNavItems.filter((n) => n.id !== 'gallery' || features.gallery)
+
+export const drownedBell = {
+  id: 'drowned-bell',
+  title: 'Drowned Bell',
+  label: 'Featured game · Case study',
+  platform: 'Unity · C# · Windows',
+  intro: 'A 2D action game about a salvage diver descending a flooded bell tower. I built the movement, hook combat and four-chapter campaign around one goal: make a tough fight readable enough that players know what to try on their next run.',
+  source: 'https://github.com/RubahAnomali/drowned-bell',
+  cover: '/media/games/drowned-bell.jpg',
+  coverAlt: 'Drowned Bell gameplay in the flooded bell tower',
+  playtest: 'I played the game myself and shared it with friends for hands-on testing. The movement figures above come from the in-game test room.',
+  highlights: [
+    {
+      title: 'Measure the jump, then build the rooms',
+      text: 'The test room measured a full jump at 3.26 tiles high and a running jump at 5.33 tiles across. I kept required climbs to two tiles and gaps to three, leaving room for mistimed inputs. Optional routes can ask more of the player.',
+      image: 'pixel_test_room.webp',
+      alt: 'Movement test room with tiled platforms and the measurement display',
+    },
+    {
+      title: 'Teach the boss move before the fight',
+      text: 'Ripple Walk lets the player practise jumping a floor wave from a safe block. The Undertoll brings that same attack into its slam. Bosses vary their attack order while keeping a visible windup and a recovery window where the player can strike.',
+      image: '15_boss_slam_windup.webp',
+      alt: 'The Undertoll rising before its slam attack',
+    },
+    {
+      title: 'Make retries quick and testable',
+      text: 'An unlockable grate connects the first checkpoint directly to the boss approach. Open shortcuts survive a death. I separated the C# gameplay rules from Unity rendering and input so checkpoint, combat and movement logic can run in headless tests.',
+      image: 'engine_room_4.webp',
+      alt: 'Pixel-art machinery and platforms in the Tidal Engine chapter',
+    },
+  ],
+}
 
 /** The Instagram account the photos come from: the Photography slide's "More" button and a social link go here. */
 export const photographyHref = 'https://www.instagram.com/almbakapuji/'
@@ -244,6 +277,21 @@ export const skillNodes: SkillNode[] = [
 ]
 
 export const projects: Project[] = [
+  {
+    title: 'Drowned Bell',
+    kind: 'Unity game',
+    year: 'Nov 2026',
+    summary: 'A 2D soulslike made in Unity, four chapters long. A salvage diver silences the Undertoll, follows the pressure mains through the Sluice Works to the Pump Warden, descends into the Sounding Archive to face the Archivist of Depths, then reverses the tide in the Tidal Engine against the Tidekeeper and walks out into the morning. Heavy hits, delayed swings and bosses that fight in a different order every run. Progress saves at every lamp.',
+    tags: ['Unity', 'C#', 'Pixel art', 'FSM'],
+    links: [
+      { label: 'Case study', href: '#drowned-bell' },
+      { label: 'Source', href: drownedBell.source },
+    ],
+    featured: true,
+    cover: 'linear-gradient(135deg, #0b0f14, #2f4b55 55%, #d79a3b)',
+    image: '/media/games/drowned-bell.jpg',
+    video: '/media/games/drowned-bell.mp4',
+  },
   {
     title: 'Breach Protocol',
     kind: 'Tactical game',
@@ -314,20 +362,6 @@ export const projects: Project[] = [
     cover: 'linear-gradient(135deg, #0a1014, #2c6f66 55%, #ff5a3c)',
     image: '/media/games/packet-ghost.jpg',
     video: '/media/games/packet-ghost.mp4',
-  },
-  {
-    title: 'Drowned Bell',
-    kind: 'Unity game',
-    year: 'Nov 2026',
-    summary: 'A 2D soulslike made in Unity, four chapters long. A salvage diver silences the Undertoll, follows the pressure mains through the Sluice Works to the Pump Warden, descends into the Sounding Archive to face the Archivist of Depths, then reverses the tide in the Tidal Engine against the Tidekeeper and walks out into the morning. Heavy hits, delayed swings and bosses that fight in a different order every run. Progress saves at every lamp.',
-    tags: ['Unity', 'C#', 'Pixel art', 'FSM'],
-    links: [
-      { label: 'Source', href: 'https://github.com/RubahAnomali/drowned-bell' },
-    ],
-    featured: true,
-    cover: 'linear-gradient(135deg, #0b0f14, #2f4b55 55%, #d79a3b)',
-    image: '/media/games/drowned-bell.jpg',
-    video: '/media/games/drowned-bell.mp4',
   },
   {
     title: 'patchlint',
