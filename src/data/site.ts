@@ -183,11 +183,12 @@ export const drownedBell = {
   id: 'drowned-bell',
   title: 'Drowned Bell',
   label: 'Featured game · Case study',
-  platform: 'Unity · C# · Windows',
+  platform: 'Version 1.0 · Unity · C# · Windows x64',
   intro: 'A 2D action game about a salvage diver descending a flooded bell tower. I built the movement, hook combat and four-chapter campaign around one goal: make a tough fight readable enough that players know what to try on their next run.',
   source: 'https://github.com/RubahAnomali/drowned-bell',
-  cover: '/media/games/drowned-bell.jpg',
-  coverAlt: 'Drowned Bell gameplay in the flooded bell tower',
+  download: 'https://github.com/RubahAnomali/drowned-bell/releases/download/v1.0/Drowned-Bell-1.0-Windows-x64.zip',
+  cover: '/media/projects/drowned-bell/tidekeeper-1-0.webp',
+  coverAlt: 'The diver faces the crowned Tidekeeper as it raises its hammer beside the Sea Gate wheel',
   playtest: 'I played the game myself and shared it with friends for hands-on testing. The movement figures above come from the in-game test room.',
   highlights: [
     {
@@ -203,10 +204,10 @@ export const drownedBell = {
       alt: 'The Undertoll rising before its slam attack',
     },
     {
-      title: 'Make retries quick and testable',
-      text: 'An unlockable grate connects the first checkpoint directly to the boss approach. Open shortcuts survive a death. I separated the C# gameplay rules from Unity rendering and input so checkpoint, combat and movement logic can run in headless tests.',
-      image: 'engine_room_4.webp',
-      alt: 'Pixel-art machinery and platforms in the Tidal Engine chapter',
+      title: 'Give exploration a shortcut home',
+      text: 'In The Undertow, two optional Archive rooms lead to a lost dispatch. Undertow Gauge teaches the tide cycle. Dispatch Vault adds a delayed echo, then opens a courier lift back to the lamp.',
+      image: 'dispatch-vault.webp',
+      alt: 'The diver crosses a flooded channel beneath rows of filing drawers in Dispatch Vault',
     },
   ],
 }
@@ -224,7 +225,7 @@ export const socials: Social[] = [
 ]
 
 export const updates: UpdateItem[] = [
-  { title: 'Drowned Bell — 2D soulslike made in Unity', date: '2026.11.27', tag: 'Game', href: 'https://github.com/RubahAnomali/drowned-bell', cover: 'linear-gradient(120deg, #0b0f14, #2f4b55 60%, #d79a3b)', image: '/media/games/drowned-bell.jpg', video: '/media/games/drowned-bell.mp4' },
+  { title: 'Drowned Bell 1.0 — Windows release', date: '2026.12.10', tag: 'Game', href: 'https://github.com/RubahAnomali/drowned-bell', cover: 'linear-gradient(120deg, #0b0f14, #2f4b55 60%, #d79a3b)', image: drownedBell.cover, video: '/media/games/drowned-bell.mp4' },
   { title: 'patchlint — security linter for Dockerfiles and GitHub Actions', date: '2026.11.25', tag: 'Security', href: 'https://github.com/RubahAnomali/patchlint', cover: 'linear-gradient(120deg, #07141a, #0b7894 60%, #ff7a59)', image: '/media/projects/patchlint.jpg', video: '/media/projects/patchlint.mp4' },
   { title: 'Packet Ghost — network stealth and infiltration', date: '2026.11.25', tag: 'Game', href: 'https://github.com/RubahAnomali/packet-ghost', cover: 'linear-gradient(120deg, #0a1014, #2c6f66 60%, #ff5a3c)', image: '/media/games/packet-ghost.jpg', video: '/media/games/packet-ghost.mp4' },
   { title: 'Slingshot Salvage — orbital salvage game', date: '2026.11.10', tag: 'Game', href: 'https://github.com/RubahAnomali/slingshot-salvage', cover: 'linear-gradient(120deg, #0a2a5e, #2a6fd6 60%, #e8c25a)', image: '/media/games/slingshot-salvage.jpg', video: '/media/games/slingshot-salvage.mp4' },
@@ -280,16 +281,17 @@ export const projects: Project[] = [
   {
     title: 'Drowned Bell',
     kind: 'Unity game',
-    year: 'Nov 2026',
+    year: 'Dec 2026',
     summary: 'A 2D soulslike made in Unity, four chapters long. A salvage diver silences the Undertoll, follows the pressure mains through the Sluice Works to the Pump Warden, descends into the Sounding Archive to face the Archivist of Depths, then reverses the tide in the Tidal Engine against the Tidekeeper and walks out into the morning. Heavy hits, delayed swings and bosses that fight in a different order every run. Progress saves at every lamp.',
     tags: ['Unity', 'C#', 'Pixel art', 'FSM'],
     links: [
+      { label: 'Download for Windows', href: drownedBell.download },
       { label: 'Case study', href: '#drowned-bell' },
       { label: 'Source', href: drownedBell.source },
     ],
     featured: true,
     cover: 'linear-gradient(135deg, #0b0f14, #2f4b55 55%, #d79a3b)',
-    image: '/media/games/drowned-bell.jpg',
+    image: drownedBell.cover,
     video: '/media/games/drowned-bell.mp4',
   },
   {
@@ -390,11 +392,11 @@ export const isGameHref = (href: string) => projects.some((p) => isFeatured(p) &
 
 export const chapters: Chapter[] = [
   {
-    period: 'Nov 2026',
+    period: 'Nov–Dec 2026',
     role: 'Drowned Bell',
     company: 'Soulslike · Unity, C#',
-    points: ['A 2D soulslike in Unity: four chapters and twenty-seven rooms, enemies with readable wind-ups, checkpoints, unlockable shortcuts and four bosses that pick their attacks at random, so no two saves fight alike.', 'Game rules in plain C# with a headless test suite, plus an autopilot bot that plays the real build from start to finish for QA, pixel art, synthesised sound and save and continue.'],
-    image: '/media/games/drowned-bell.jpg',
+    points: ['A 2D soulslike in Unity: four chapters and twenty-nine rooms, enemies with readable wind-ups, checkpoints, unlockable shortcuts and four bosses that pick their attacks at random, so no two saves fight alike.', 'Game rules in plain C# with a headless test suite, plus an autopilot bot that plays the real build from start to finish for QA, pixel art, synthesised sound and save and continue.'],
+    image: drownedBell.cover,
   },
   {
     period: 'Nov 2026',

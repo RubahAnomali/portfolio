@@ -11,7 +11,10 @@ export default function DrownedBell() {
             <p className="case-title" aria-hidden="true">{drownedBell.title}</p>
             <p className="case-platform">{drownedBell.platform}</p>
             <p>{drownedBell.intro}</p>
-            <a className="case-source" href={drownedBell.source}>Source on GitHub <span aria-hidden="true">↗</span></a>
+            <div className="case-actions">
+              <a className="case-source" href={drownedBell.download}>Download 1.0 for Windows (ZIP)</a>
+              <a className="case-source" href={drownedBell.source}>Source on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <img src={drownedBell.cover} alt={drownedBell.coverAlt} width="960" height="540" />
         </header>

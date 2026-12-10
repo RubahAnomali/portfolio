@@ -2784,6 +2784,11 @@ html.is-moving .hero-bands span::after {
 .case-platform {
   margin-bottom: 0.8rem;
 }
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
 .case-source {
   display: inline-flex;
   gap: 0.5em;
