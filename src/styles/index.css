@@ -2789,6 +2789,23 @@ html.is-moving .hero-bands span::after {
   flex-wrap: wrap;
   gap: 0 1.25rem;
 }
+.case-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: 1.15rem;
+  padding: 0.65rem 1rem;
+  background: var(--ink);
+  color: var(--pale-1);
+  border: 1px solid transparent;
+  font-weight: 700;
+  text-decoration: none;
+}
+.case-primary:hover {
+  background: var(--pale-1);
+  color: var(--ink);
+  border-color: currentColor;
+}
 .case-source {
   display: inline-flex;
   gap: 0.5em;
@@ -2824,9 +2841,93 @@ html.is-moving .hero-bands span::after {
   border-inline-start: 2px solid currentColor;
   padding-inline-start: 0.85rem;
 }
+@media (min-width: 961px) {
+  .slide-case .case-title {
+    font-size: clamp(2.7rem, min(7vw, 11svh), 6rem);
+  }
+  .slide-case img {
+    max-height: 55svh;
+    object-fit: contain;
+  }
+}
+
+/* ---------- Standalone Drowned Bell game page ---------- */
+.game-site {
+  scrollbar-width: auto;
+}
+.game-site::-webkit-scrollbar {
+  display: block;
+}
+.game-site body {
+  background: radial-gradient(ellipse at top right, #20343b, transparent 65%) #0b1013;
+}
+.game-page {
+  width: min(calc(100% - var(--gutter) * 2), 72rem);
+  margin-bottom: clamp(3rem, 7vw, 7rem);
+}
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid rgb(159 176 182 / 0.35);
+}
+.game-header .case-source {
+  margin-top: 0;
+}
+.game-page main {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.game-lead {
+  padding-block: clamp(0.5rem, 3vw, 2.75rem);
+}
+.game-lead img {
+  border-color: #917950;
+}
+.game-page .case-primary {
+  background: #e5b970;
+  color: #18130f;
+}
+.game-page .case-primary:hover {
+  background: #ffd995;
+  border-color: #ffd995;
+}
+.game-package {
+  margin-top: 0.5rem;
+}
+.game-install,
+.game-development {
+  display: grid;
+  gap: 1.5rem;
+  border-top: 1px solid rgb(159 176 182 / 0.35);
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+.game-install {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.game-install ol {
+  padding-inline-start: 1.5rem;
+  list-style: decimal;
+}
+.game-install li + li {
+  margin-top: 0.3rem;
+}
+.game-page h2 {
+  font: 500 clamp(1.65rem, 4vw, 2.5rem) / 1.15 var(--display);
+  margin-bottom: 0.4rem;
+}
+.game-development > div:first-child p {
+  max-width: 68ch;
+}
+.game-development {
+  scroll-margin-top: 1rem;
+}
 @media (max-width: 720px) {
   .case-lead,
-  .case-highlights {
+  .case-highlights,
+  .game-install {
     grid-template-columns: minmax(0, 1fr);
   }
   .case-highlights {

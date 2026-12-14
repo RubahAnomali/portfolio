@@ -36,7 +36,7 @@ Five games are playable in the browser from the Projects slide, and a sixth is a
 - [Kinetic Courier](https://github.com/RubahAnomali/kinetic-courier): first-person grapple-hook time trial
 - [Slingshot Salvage](https://github.com/RubahAnomali/slingshot-salvage): orbital physics
 - [Packet Ghost](https://github.com/RubahAnomali/packet-ghost): real-time network stealth
-- [Drowned Bell](https://github.com/RubahAnomali/drowned-bell): 2D soulslike made in Unity (a Windows build; it is featured on the site but not played in the browser)
+- [Drowned Bell](https://rubahanomali.vercel.app/drowned-bell/) — 2D soulslike made in Unity, with a Windows download and a development case study.
 
 The five browser games' production builds are copied into `public/games/<name>/` so the site can host them. To refresh them, clone the repos into a folder named `game dev porto/` next to `package.json` and run:
 

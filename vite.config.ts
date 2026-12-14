@@ -14,4 +14,14 @@ const gameIndex: Plugin = {
   },
 }
 
-export default defineConfig({ plugins: [react(), gameIndex] })
+export default defineConfig({
+  plugins: [react(), gameIndex],
+  build: {
+    rolldownOptions: {
+      input: {
+        portfolio: 'index.html',
+        drownedBell: 'drowned-bell/index.html',
+      },
+    },
+  },
+})
