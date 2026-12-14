@@ -179,6 +179,13 @@ const allNavItems: NavItem[] = [
 ]
 export const navItems: NavItem[] = allNavItems.filter((n) => n.id !== 'gallery' || features.gallery)
 
+export const downloadLibrary = {
+  href: '/downloads/',
+  title: 'Game Downloads',
+  intro: 'Download and install my desktop games.',
+  linkLabel: 'Game & download',
+}
+
 export const drownedBell = {
   id: 'drowned-bell',
   title: 'Drowned Bell',
@@ -186,8 +193,7 @@ export const drownedBell = {
   platform: 'Version 1.0 · Unity · C# · Windows x64',
   summary: 'Descend a flooded bell tower in a four-chapter 2D action game built in Unity. Read enemy windups, swing your salvage hook and open shortcuts back to safety.',
   intro: 'A 2D action game about a salvage diver descending a flooded bell tower. I built the movement, hook combat and four-chapter campaign around one goal: make a tough fight readable enough that players know what to try on their next run.',
-  page: '/drowned-bell/',
-  pageLabel: 'Game & download',
+  caseStudy: '/drowned-bell/#development',
   source: 'https://github.com/RubahAnomali/drowned-bell',
   release: 'https://github.com/RubahAnomali/drowned-bell/releases/tag/v1.0',
   download: 'https://github.com/RubahAnomali/drowned-bell/releases/download/v1.0/Drowned-Bell-1.0-Windows-x64.zip',
@@ -222,6 +228,8 @@ export const drownedBell = {
     },
   ],
 }
+
+export const downloadableGames = [drownedBell]
 
 /** The Instagram account the photos come from: the Photography slide's "More" button and a social link go here. */
 export const photographyHref = 'https://www.instagram.com/almbakapuji/'
@@ -296,7 +304,7 @@ export const projects: Project[] = [
     summary: 'A 2D soulslike made in Unity, four chapters long. A salvage diver silences the Undertoll, follows the pressure mains through the Sluice Works to the Pump Warden, descends into the Sounding Archive to face the Archivist of Depths, then reverses the tide in the Tidal Engine against the Tidekeeper and walks out into the morning. Heavy hits, delayed swings and bosses that fight in a different order every run. Progress saves at every lamp.',
     tags: ['Unity', 'C#', 'Pixel art', 'FSM'],
     links: [
-      { label: drownedBell.pageLabel, href: drownedBell.page },
+      { label: downloadLibrary.linkLabel, href: downloadLibrary.href },
       { label: 'Case study', href: '#drowned-bell' },
       { label: 'Source', href: drownedBell.source },
     ],

@@ -1,4 +1,4 @@
-import { drownedBell } from '../../data/site'
+import { downloadLibrary, drownedBell } from '../../data/site'
 import Slide from '../Slide'
 
 export default function DrownedBell() {
@@ -10,8 +10,8 @@ export default function DrownedBell() {
           <p className="case-title" aria-hidden="true">{drownedBell.title}</p>
           <p className="case-platform">{drownedBell.platform}</p>
           <p>{drownedBell.summary}</p>
-          <a className="case-primary" href={drownedBell.page} target="_blank" rel="noreferrer">
-            {drownedBell.pageLabel} <span aria-hidden="true">↗</span>
+          <a className="case-primary" href={downloadLibrary.href} target="_blank" rel="noreferrer">
+            {downloadLibrary.linkLabel} <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>

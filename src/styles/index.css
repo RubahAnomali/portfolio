@@ -2924,6 +2924,78 @@ html.is-moving .hero-bands span::after {
 .game-development {
   scroll-margin-top: 1rem;
 }
+
+/* ---------- Download library ---------- */
+.download-library .case-title {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+.download-library main {
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.download-list {
+  display: grid;
+  gap: 1.5rem;
+}
+.download-game {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgb(11 16 19 / 0.55);
+  border: 1px solid rgb(159 176 182 / 0.35);
+}
+.download-game img {
+  border-color: #917950;
+}
+.download-game summary {
+  width: fit-content;
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+.download-game ol {
+  padding-inline-start: 1.5rem;
+  list-style: decimal;
+}
+.library-loading {
+  font: 1rem var(--mono);
+  letter-spacing: 0.04em;
+}
+.library-loading p {
+  margin-block: 0.8rem;
+}
+.library-loading-bar {
+  display: block;
+  width: 9rem;
+  height: 2px;
+  margin-inline: auto;
+  background: #283a42;
+  overflow: hidden;
+}
+.library-loading-bar::before {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #e5b970;
+  animation: library-progress 1s ease-in-out infinite alternate;
+}
+[data-library-ready] .library-loading {
+  pointer-events: none;
+  animation: library-reveal 360ms var(--std) both;
+}
+@keyframes library-progress {
+  to { transform: translateX(150%); }
+}
+@keyframes library-reveal {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .library-loading-bar::before {
+    animation: none;
+  }
+  [data-library-ready] .library-loading {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .case-lead,
   .case-highlights,

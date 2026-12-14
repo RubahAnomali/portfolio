@@ -1,12 +1,19 @@
+import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { drownedBell } from './data/site'
+import { downloadLibrary, drownedBell } from './data/site'
 import './styles/index.css'
 
 function DrownedBellPage() {
+  useLayoutEffect(() => {
+    if (window.location.hash === '#development') {
+      document.getElementById('development')?.scrollIntoView()
+    }
+  }, [])
+
   return (
     <div className="game-page case-study">
       <header className="game-header">
-        <a className="case-source" href={`/#${drownedBell.id}`}>← Back to portfolio</a>
+        <a className="case-source" href={downloadLibrary.href}>← Game downloads</a>
         <a className="case-source" href="#development">Development case study</a>
       </header>
 

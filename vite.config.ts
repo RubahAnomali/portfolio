@@ -20,6 +20,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         portfolio: 'index.html',
+        downloads: 'downloads/index.html',
         drownedBell: 'drowned-bell/index.html',
       },
     },

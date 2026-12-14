@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="game-site" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Download desktop games by RubahAnomali, with release notes and installation instructions." />
+    <meta name="theme-color" content="#0b1013" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Game Downloads — RubahAnomali" />
+    <meta property="og:description" content="Download desktop games by RubahAnomali." />
+    <meta property="og:url" content="https://rubahanomali.vercel.app/downloads/" />
+    <link rel="canonical" href="https://rubahanomali.vercel.app/downloads/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Sans:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <style>
+      html { background: #0b1013; color: #eef6f8; }
+      .library-loading { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; background: #0b1013; text-align: center; }
+    </style>
+    <title>Game Downloads — RubahAnomali</title>
+  </head>
+  <body>
+    <div class="library-loading" role="status">
+      <div>
+        <img src="/favicon.svg" alt="" width="52" height="52" />
+        <p>Loading game library</p>
+        <span class="library-loading-bar" aria-hidden="true"></span>
+      </div>
+    </div>
+    <noscript>
+      <style>.library-loading { display: none; }</style>
+      <p>Enable JavaScript to view Game Downloads.</p>
+      <a href="https://github.com/RubahAnomali/drowned-bell/releases">Drowned Bell releases on GitHub</a>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/downloadsPage.tsx"></script>
+  </body>
+</html>
