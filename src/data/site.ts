@@ -154,7 +154,7 @@ export const roster: RosterEntry[] = [
     blurb: 'Security in modern software architecture.',
     bio: [
       'I study Cyber Security at Universitas Pelita Harapan: network and system security, cryptography and secure web engineering.',
-      'I’m exploring how security fits into modern software architecture, and I build open-source tools: patchlint, a beginner-friendly security linter for Dockerfiles and GitHub Actions workflows, is on PyPI.',
+      'I build open-source tools alongside my security studies. patchlint checks Docker and GitHub Actions configuration. BuildSift filters selected third-party ad requests and compares page transfer sizes.',
     ],
     stats: [{ label: 'Cyber Security', value: 80 }],
   },
@@ -186,6 +186,13 @@ export const downloadLibrary = {
   linkLabel: 'Game & download',
 }
 
+const buildSift = {
+  source: 'https://github.com/RubahAnomali/buildsift',
+  release: 'https://github.com/RubahAnomali/buildsift/releases/tag/v0.3.0',
+  cover: 'linear-gradient(135deg, #0d252d, #12383b)',
+  image: '/media/projects/buildsift.webp',
+}
+
 export const drownedBell = {
   id: 'drowned-bell',
   title: 'Drowned Bell',
@@ -197,6 +204,7 @@ export const drownedBell = {
   source: 'https://github.com/RubahAnomali/drowned-bell',
   release: 'https://github.com/RubahAnomali/drowned-bell/releases/tag/v1.0',
   download: 'https://github.com/RubahAnomali/drowned-bell/releases/download/v1.0/Drowned-Bell-1.0-Windows-x64.zip',
+  playtestWorksheet: 'https://github.com/RubahAnomali/drowned-bell/releases/download/v1.0/Drowned-Bell-1.0-Playtest.pdf',
   downloadLabel: 'Download for Windows',
   packageDetails: 'Windows x64 · ZIP · 36 MB',
   install: [
@@ -244,8 +252,9 @@ export const socials: Social[] = [
 ]
 
 export const updates: UpdateItem[] = [
+  { title: 'BuildSift 0.3.0 — desktop release candidate', date: '2026.12.15', tag: 'Browser extension', href: buildSift.source, cover: buildSift.cover, image: buildSift.image },
+  { title: 'patchlint 0.7.0 — pre-commit, new checks and severity filtering', date: '2026.12.12', tag: 'Security', href: 'https://github.com/RubahAnomali/patchlint', cover: 'linear-gradient(120deg, #07141a, #0b7894 60%, #ff7a59)', image: '/media/projects/patchlint.jpg', video: '/media/projects/patchlint.mp4' },
   { title: 'Drowned Bell 1.0 — Windows release', date: '2026.12.10', tag: 'Game', href: 'https://github.com/RubahAnomali/drowned-bell', cover: 'linear-gradient(120deg, #0b0f14, #2f4b55 60%, #d79a3b)', image: drownedBell.cover, video: '/media/games/drowned-bell.mp4' },
-  { title: 'patchlint — security linter for Dockerfiles and GitHub Actions', date: '2026.11.25', tag: 'Security', href: 'https://github.com/RubahAnomali/patchlint', cover: 'linear-gradient(120deg, #07141a, #0b7894 60%, #ff7a59)', image: '/media/projects/patchlint.jpg', video: '/media/projects/patchlint.mp4' },
   { title: 'Packet Ghost — network stealth and infiltration', date: '2026.11.25', tag: 'Game', href: 'https://github.com/RubahAnomali/packet-ghost', cover: 'linear-gradient(120deg, #0a1014, #2c6f66 60%, #ff5a3c)', image: '/media/games/packet-ghost.jpg', video: '/media/games/packet-ghost.mp4' },
   { title: 'Slingshot Salvage — orbital salvage game', date: '2026.11.10', tag: 'Game', href: 'https://github.com/RubahAnomali/slingshot-salvage', cover: 'linear-gradient(120deg, #0a2a5e, #2a6fd6 60%, #e8c25a)', image: '/media/games/slingshot-salvage.jpg', video: '/media/games/slingshot-salvage.mp4' },
   { title: 'Kinetic Courier — grapple-hook time trial', date: '2026.10.12', tag: 'Game', href: 'https://github.com/RubahAnomali/kinetic-courier', cover: 'linear-gradient(120deg, #2b2b2e, #c4562a 60%, #f0b27a)', image: '/media/games/kinetic-courier.jpg', video: '/media/games/kinetic-courier.mp4' },
@@ -387,11 +396,12 @@ export const projects: Project[] = [
   {
     title: 'patchlint',
     kind: 'Security tool',
-    year: 'Nov 2026',
-    summary: 'A beginner-friendly security linter for Dockerfiles, GitHub Actions workflows and docker-compose files. Every finding explains why it matters and how to fix it. Text, JSON and SARIF output for GitHub code scanning, rule plugins, and published on PyPI.',
+    year: 'Dec 2026',
+    summary: 'A security linter for Dockerfiles, GitHub Actions workflows and Docker Compose. Each finding explains the risk and how to fix it. Version 0.7.0 adds pre-commit integration, severity filtering and three new checks.',
     tags: ['Python', 'DevSecOps', 'SARIF', 'PyPI'],
     links: [
       { label: 'PyPI', href: 'https://pypi.org/project/patchlint/' },
+      { label: 'Release notes', href: 'https://github.com/RubahAnomali/patchlint/releases/tag/v0.7.0' },
       { label: 'Source', href: 'https://github.com/RubahAnomali/patchlint' },
     ],
     cover: 'linear-gradient(135deg, #07141a, #0b7894 55%, #ff7a59)',
@@ -399,6 +409,20 @@ export const projects: Project[] = [
     video: '/media/projects/patchlint.mp4',
     cardImage: '/media/projects/patchlint-card.jpg',
     cardVideo: '/media/projects/patchlint-card.mp4',
+  },
+  {
+    title: 'BuildSift',
+    kind: 'Browser extension',
+    year: 'Dec 2026',
+    summary: 'A desktop extension for Chromium and Firefox that blocks requests to selected third-party ad networks. Pause blocking per site, inspect the largest transfers and compare a page against a saved measurement. Version 0.3.0 is available on GitHub as a release candidate.',
+    tags: ['JavaScript', 'WebExtensions', 'Chromium', 'Firefox'],
+    links: [
+      { label: 'Desktop release', href: buildSift.release },
+      { label: 'Source', href: buildSift.source },
+    ],
+    cover: buildSift.cover,
+    image: buildSift.image,
+    cardImage: '/media/projects/buildsift-card.webp',
   },
 ]
 
@@ -411,6 +435,13 @@ export const isGameHref = (href: string) => projects.some((p) => isFeatured(p) &
 
 export const chapters: Chapter[] = [
   {
+    period: 'Dec 2026',
+    role: 'BuildSift',
+    company: 'Browser extension · Chromium, Firefox',
+    points: ['Built per-site controls for third-party request blocking and a popup to inspect and compare page transfer sizes.', 'Packaged the desktop release candidate for Chromium and Firefox with keyboard improvements and safeguards for saved measurements in private windows.'],
+    image: buildSift.image,
+  },
+  {
     period: 'Nov–Dec 2026',
     role: 'Drowned Bell',
     company: 'Soulslike · Unity, C#',
@@ -418,10 +449,10 @@ export const chapters: Chapter[] = [
     image: drownedBell.cover,
   },
   {
-    period: 'Nov 2026',
+    period: 'Nov–Dec 2026',
     role: 'patchlint',
     company: 'Security tool · Python, PyPI',
-    points: ['Beginner-friendly security linter for Dockerfiles, GitHub Actions workflows and docker-compose files. Every finding says why it matters and how to fix it.', 'Published on PyPI with SARIF output for GitHub code scanning, rule plugins and rules contributed by other developers.'],
+    points: ['Built a security linter for Dockerfiles, GitHub Actions workflows and Docker Compose with fix guidance and SARIF output for GitHub code scanning.', 'Released 0.7.0 with a pre-commit hook, severity filtering and three new checks contributed by the community.'],
     image: '/media/projects/patchlint.jpg',
   },
   {

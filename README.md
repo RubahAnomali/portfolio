@@ -46,7 +46,8 @@ npm run sync:games
 
 ## Other projects
 
-[patchlint](https://github.com/RubahAnomali/patchlint) is a beginner-friendly security linter for Dockerfiles, GitHub Actions workflows and docker-compose files, published on [PyPI](https://pypi.org/project/patchlint/). It has its own card in the Projects slide (links to PyPI and the source, no Play button), and its terminal demo is `public/media/projects/patchlint.mp4`. Only projects whose first link is "Play" are featured in the hero and counted under the Games tab of the Updates list.
+- [BuildSift](https://github.com/RubahAnomali/buildsift) filters selected third-party ad requests and compares page transfer sizes. The desktop release candidate is available for Chromium and Firefox.
+- [patchlint](https://pypi.org/project/patchlint/) is a security linter for Dockerfiles, GitHub Actions workflows and Docker Compose. Version 0.7.0 adds pre-commit integration and severity filtering.
 
 ## Live updates
 

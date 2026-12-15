@@ -41,6 +41,7 @@ function DownloadsPage() {
                 </details>
                 <div className="case-actions">
                   <a className="case-source" href={game.release}>Release notes</a>
+                  <a className="case-source" href={game.playtestWorksheet}>Playtest worksheet (PDF)</a>
                   <a className="case-source" href={game.caseStudy}>Development case study</a>
                 </div>
               </div>

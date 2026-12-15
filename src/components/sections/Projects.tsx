@@ -33,22 +33,25 @@ function Projects() {
             let d = (((n - i) % N) + N) % N
             if (d > N / 2) d -= N
             const a = Math.min(Math.abs(d), 3)
+            const hidden = Math.abs(d) > 3
             const sign = d < 0 ? -1 : 1
             const cardSrc = p.cardVideo ?? p.video // the card is square, so a project can have its own square cut and still
             const cardImg = p.cardImage ?? p.image
             return (
               <li
                 key={p.title}
+                aria-hidden={hidden || undefined}
                 style={{
                   transform: `translateX(calc(-50% + ${sign * SHIFT[a]} * var(--w))) translateY(${DROP[a]}vh) scale(${SCALE[a]})`,
                   zIndex: 10 - a,
-                  opacity: Math.abs(d) > 3 ? 0 : 1,
-                  pointerEvents: Math.abs(d) > 3 ? 'none' : 'auto',
+                  opacity: hidden ? 0 : 1,
+                  pointerEvents: hidden ? 'none' : 'auto',
                 }}
               >
                 <button
                   type="button"
                   className="card"
+                  tabIndex={hidden ? -1 : undefined}
                   onClick={() => setI(n)}
                   aria-label={`${p.title}${n === i ? ' (selected)' : ''}`}
                   aria-current={n === i ? 'true' : undefined}

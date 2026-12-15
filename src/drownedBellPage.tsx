@@ -34,6 +34,7 @@ function DrownedBellPage() {
             <h2 id="install-title">How to play</h2>
             <div className="case-actions">
               <a className="case-source" href={drownedBell.release}>Release notes</a>
+              <a className="case-source" href={drownedBell.playtestWorksheet}>Playtest worksheet (PDF)</a>
               <a className="case-source" href={drownedBell.source}>Source on GitHub</a>
             </div>
           </div>

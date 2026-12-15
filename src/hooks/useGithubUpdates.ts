@@ -17,7 +17,7 @@ const COVERS = [
   'linear-gradient(120deg, #1a1d22, #4a5560 55%, #c0392b)',
   'linear-gradient(120deg, #14301f, #2f8f5b 60%, #b6f0c8)',
 ]
-const KEY = `gh-repos-v3-${profile.githubUser}` // bump when the filter changes, so a tab does not keep showing a cached older list
+const KEY = `gh-repos-v4-${profile.githubUser}` // bump when the cached update format or curated entries change
 const TTL = 10 * 60 * 1000
 
 /** Repos kept out of the Updates list: this site's own repo (so the newest item stays a game), the profile README repo
@@ -34,7 +34,7 @@ const toItems = (repos: Repo[]): UpdateItem[] =>
         // a long GitHub description would swamp the list, so a project from site.ts uses its own short title
         title: known?.title ?? `${r.name}${r.description ? ` — ${r.description}` : ''}`,
         date: known?.date ?? r.pushed_at.slice(0, 10).replace(/-/g, '.'),
-        tag: r.language ?? 'Repo',
+        tag: known?.tag ?? r.language ?? 'Repo',
         href: r.html_url,
         cover: known?.cover ?? COVERS[i % COVERS.length],
         image: known?.image,
