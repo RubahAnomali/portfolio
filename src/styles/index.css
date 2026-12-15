@@ -3402,3 +3402,104 @@ html.is-moving .hero-bands span::after {
 @media (max-width: 650px) {
   .tool-cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Standalone game library ---------- */
+.game-library-heading,
+.full-library-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.8rem;
+}
+.game-library-heading {
+  padding-inline: 0.45rem;
+}
+.game-library-heading .library-title,
+.full-library-heading .library-title,
+.game-library-heading .case-primary {
+  margin: 0;
+}
+.full-library {
+  width: min(calc(100% - var(--gutter) * 2), 94rem);
+  margin-inline: auto;
+  padding-bottom: 4rem;
+}
+.full-library main {
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+.full-library-heading {
+  margin-bottom: 1.25rem;
+}
+.library-search {
+  display: grid;
+  gap: 0.35rem;
+  width: min(100%, 19rem);
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.library-search input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--ink-soft);
+  background: #0e171b;
+  color: var(--ink);
+  font: inherit;
+}
+.library-search input::placeholder {
+  color: var(--ink-soft);
+}
+.full-library-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.17fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.full-library-index {
+  align-self: start;
+  border: 1px solid rgb(159 176 182 / 0.38);
+  padding: 0.65rem;
+  background: #0e171b;
+}
+.full-library-index h2 {
+  margin: 0.25rem 0.55rem 0.45rem;
+  font: 600 1rem var(--display);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+.full-library-index button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.full-library-index button:is(:hover, :focus-visible) {
+  background: #20353e;
+}
+.full-library .game-covers {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.3rem), 1fr));
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  overflow: visible;
+}
+.full-library .game-covers button span {
+  font-size: clamp(1rem, 1.4vw, 1.4rem);
+}
+.library-empty {
+  padding: 1rem;
+  color: var(--ink-soft);
+}
+.game-showcase-nav {
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .full-library-layout { grid-template-columns: minmax(0, 1fr); }
+  .full-library-index { display: none; }
+}
+@media (max-width: 600px) {
+  .full-library .game-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -184,6 +184,12 @@ export const downloadLibrary = {
   linkLabel: 'Game & download',
 }
 
+export const gameLibrary = {
+  href: '/library/',
+  title: 'Game Library',
+  linkLabel: 'View Game Library',
+}
+
 const buildSift = {
   source: 'https://github.com/RubahAnomali/buildsift',
   release: 'https://github.com/RubahAnomali/buildsift/releases/tag/v0.3.0',
@@ -445,6 +451,7 @@ export const projects: Project[] = [
 export const isPlayable = (p: Project) => p.links[0]?.label === 'Play'
 /** Games shown in the hero and the Games tabs: the playable ones, and the featured ones without a browser build. */
 export const isFeatured = (p: Project) => isPlayable(p) || !!p.featured
+export const games = projects.filter(isFeatured)
 /** True when `href` is the repository or play link of a game project. */
 export const isGameHref = (href: string) => projects.some((p) => isFeatured(p) && p.links.some((l) => l.href === href))
 
