@@ -3023,6 +3023,9 @@ html.is-moving .hero-bands span::after {
   width: min(100%, 74rem);
   margin-inline: auto;
 }
+.game-library {
+  width: min(100%, 83rem);
+}
 .library-title {
   margin-bottom: 0.85rem;
   font: 700 clamp(2rem, 4.5vw, 4rem) / 1.08 var(--display);
@@ -3085,24 +3088,56 @@ html.is-moving .hero-bands span::after {
 }
 
 /* Game detail dialog */
+.game-showcase-overlay {
+  --showcase-side: clamp(7rem, 15vw, 16.5rem);
+  --showcase-gap: clamp(0.8rem, 1.5vw, 1.6rem);
+  padding: clamp(0.65rem, 1.75vw, 2rem);
+  background: radial-gradient(ellipse at 50% 40%, #132229, #080d10 80%);
+}
 .game-showcase-overlay .overlay-frame {
-  width: min(100%, 78rem);
+  width: min(100%, 110rem);
+  background: transparent;
+  border: 0;
+}
+.game-showcase-overlay .overlay-mark {
+  display: none;
+}
+.game-showcase-overlay .overlay-head {
+  margin-inline: calc(var(--showcase-side) + var(--showcase-gap));
+  padding: 0 0 0.7rem;
+  border: 0;
 }
 .game-showcase-overlay .overlay-body {
-  padding: clamp(0.75rem, 2vw, 1.3rem);
+  padding: 2px;
+}
+.game-showcase-stage {
+  display: grid;
+  grid-template-columns: var(--showcase-side) minmax(0, 1fr) var(--showcase-side);
+  grid-template-areas: 'previous main next' '. dots .';
+  align-items: center;
+  column-gap: var(--showcase-gap);
 }
 .game-showcase {
+  grid-area: main;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
   border: 1px solid rgb(159 176 182 / 0.4);
   background: #15242a;
+  animation: overlay-in 220ms var(--std) both;
 }
 .game-showcase-media {
+  position: relative;
   display: grid;
   place-items: center;
-  align-self: start;
+  align-self: stretch;
+  width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  min-width: 0;
+}
+.game-showcase-media > :is(img, video) {
+  position: absolute;
+  inset: 0;
 }
 .game-showcase-media :is(img, video) {
   display: block;
@@ -3111,11 +3146,46 @@ html.is-moving .hero-bands span::after {
   object-fit: contain;
   background: #080d10;
 }
+.game-showcase-art {
+  position: absolute;
+  inset: 0;
+}
+.game-showcase-art img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+.game-showcase-art::after {
+  content: '';
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(transparent, rgb(5 9 12 / 0.88));
+}
+.game-showcase-art span {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1.25rem 1rem;
+  color: #f5fbfc;
+  font: 700 clamp(1.8rem, 4vw, 4.4rem) / 1.05 var(--display);
+  text-shadow: 0 2px 6px #000;
+}
+.game-showcase-art[data-featured='true'] span {
+  color: #ffe3ad;
+  font-family: var(--logo);
+}
+.showcase-cover-return {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--ink-soft);
+  background: #101b1f;
+  color: var(--ink);
+}
 .game-showcase-info {
   display: grid;
   align-content: start;
-  gap: 0.75rem;
-  padding: clamp(0.75rem, 2vw, 1.25rem);
+  gap: clamp(0.5rem, 1vw, 0.75rem);
+  padding: clamp(0.75rem, 1.25vw, 1.1rem);
 }
 .game-showcase-info h3,
 .tool-cards h3 {
@@ -3170,23 +3240,87 @@ html.is-moving .hero-bands span::after {
   background: #b1edf4;
   border-color: #b1edf4;
 }
+.game-neighbor {
+  position: relative;
+  width: 100%;
+  height: clamp(16rem, 43vh, 31rem);
+  overflow: hidden;
+  background: #0b1519;
+  color: #eef6f8;
+  border: 1px solid rgb(159 176 182 / 0.24);
+  padding: 0;
+}
+.game-neighbor--previous { grid-area: previous; }
+.game-neighbor--next { grid-area: next; }
+.game-neighbor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+  transition: opacity 180ms var(--std);
+}
+.game-neighbor:is(:hover, :focus-visible) img {
+  opacity: 0.7;
+}
+.game-neighbor-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.6rem 0.7rem 0.65rem;
+  background: linear-gradient(transparent, rgb(5 9 12 / 0.92));
+  color: #e8f0f2;
+  font: 600 clamp(0.85rem, 1.4vw, 1.3rem) / 1.15 var(--display);
+}
+.game-neighbor-arrow {
+  position: absolute;
+  top: 50%;
+  right: 0.45rem;
+  transform: translateY(-50%);
+  padding: 0 0.35rem 0.15rem;
+  background: rgb(5 9 12 / 0.65);
+  font: 600 2.8rem / 1 var(--sans);
+}
+.game-neighbor--next .game-neighbor-arrow {
+  right: auto;
+  left: 0.45rem;
+}
 .game-showcase-nav {
+  grid-area: dots;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.8rem;
-  font-family: var(--mono);
+  gap: 0.25rem;
+  margin-top: 0.4rem;
 }
 .game-showcase-nav button {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
   background: transparent;
-  border: 1px solid var(--ink-soft);
-  color: var(--ink);
+  border: 0;
 }
-.game-showcase-nav button:hover {
-  background: rgb(131 216 229 / 0.18);
+.game-showcase-nav button::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #72858d;
+}
+.game-showcase-nav button[aria-pressed='true']::before {
+  width: 1.15rem;
+  background: #83d8e5;
+}
+@media (max-width: 960px) {
+  .game-showcase-overlay .overlay-head { margin-inline: 0; }
+  .game-showcase-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'previous next' 'main main' 'dots dots';
+    row-gap: 0.6rem;
+  }
+  .game-neighbor { height: 3.2rem; }
+  .game-neighbor-name { padding: 0.9rem 1.8rem; }
+  .game-neighbor-arrow { font-size: 1.7rem; }
 }
 @media (max-width: 720px) {
   .game-showcase { grid-template-columns: minmax(0, 1fr); }
@@ -3195,6 +3329,8 @@ html.is-moving .hero-bands span::after {
 @media (prefers-reduced-motion: reduce) {
   .game-showcase-overlay,
   .game-showcase-overlay .overlay-frame,
+  .game-showcase,
+  .game-neighbor img,
   .game-covers button {
     animation: none;
     transition: none;
@@ -3229,7 +3365,7 @@ html.is-moving .hero-bands span::after {
   .game-covers {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: clamp(8.5rem, 33vw, 13rem);
+    grid-auto-columns: clamp(9rem, 36vw, 14rem);
     overflow-x: auto;
     scroll-snap-type: x proximity;
   }

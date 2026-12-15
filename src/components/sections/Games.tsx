@@ -6,7 +6,7 @@ import Slide from '../Slide'
 const games = projects.filter(isFeatured)
 
 function GameDetails({ game }: { game: Project }) {
-  const [preview, setPreview] = useState(0)
+  const [preview, setPreview] = useState<number | null>(game.posterImage ? null : 0)
   const media: { label: string; image: string; video?: string }[] = []
   if (game.image) {
     media.push({ label: 'Main screenshot', image: game.image })
@@ -14,12 +14,17 @@ function GameDetails({ game }: { game: Project }) {
   }
   game.screenshots?.forEach((image, index) => media.push({ label: `Gameplay screenshot ${index + 2}`, image }))
 
-  const current = media[preview]
+  const current = preview === null ? undefined : media[preview]
 
   return (
     <article className="game-showcase">
       <div className="game-showcase-media" style={{ background: game.cover }}>
-        {current?.video ? (
+        {preview === null && game.posterImage ? (
+          <div className="game-showcase-art" data-featured={game.featured || undefined}>
+            <img src={game.posterImage} alt={`${game.title} cover artwork`} width="480" height="720" />
+            <span aria-hidden="true">{game.title}</span>
+          </div>
+        ) : current?.video ? (
           <video
             key={current.video}
             src={current.video}
@@ -32,6 +37,9 @@ function GameDetails({ game }: { game: Project }) {
           />
         ) : current && (
           <img key={current.image} src={current.image} alt={`${game.title} — ${current.label}`} width="960" height="540" />
+        )}
+        {game.posterImage && (
+          <button className="showcase-cover-return" type="button" aria-pressed={preview === null} onClick={() => setPreview(null)}>Cover</button>
         )}
       </div>
       <div className="game-showcase-info">
@@ -67,6 +75,22 @@ function GameDetails({ game }: { game: Project }) {
         {isPlayable(game) && <p className="play-note">Needs a keyboard. Best on a computer.</p>}
       </div>
     </article>
+  )
+}
+
+function NeighborGame({ game, direction, onClick }: { game: Project; direction: 'previous' | 'next'; onClick: () => void }) {
+  const image = game.posterImage ?? game.image
+  return (
+    <button
+      type="button"
+      className={`game-neighbor game-neighbor--${direction}`}
+      aria-label={`${direction === 'previous' ? 'Previous' : 'Next'} game: ${game.title}`}
+      onClick={onClick}
+    >
+      {image && <img src={image} alt="" width="480" height="720" />}
+      <span className="game-neighbor-name" aria-hidden="true">{game.title}</span>
+      <span className="game-neighbor-arrow" aria-hidden="true">{direction === 'previous' ? '‹' : '›'}</span>
+    </button>
   )
 }
 
@@ -106,12 +130,22 @@ function Games() {
         </ul>
       </div>
       {game && selected !== null && (
-        <Overlay title="Game details" className="game-showcase-overlay" onClose={() => setSelected(null)}>
-          <GameDetails key={game.title} game={game} />
-          <div className="game-showcase-nav" aria-label="Browse games" role="group">
-            <button type="button" onClick={() => browse(-1)} aria-label="Previous game">←</button>
-            <span aria-hidden="true">{selected + 1} / {games.length}</span>
-            <button type="button" onClick={() => browse(1)} aria-label="Next game">→</button>
+        <Overlay title="Games" className="game-showcase-overlay" onClose={() => setSelected(null)}>
+          <div className="game-showcase-stage">
+            <NeighborGame direction="previous" game={games[(selected - 1 + games.length) % games.length]} onClick={() => browse(-1)} />
+            <GameDetails key={game.title} game={game} />
+            <NeighborGame direction="next" game={games[(selected + 1) % games.length]} onClick={() => browse(1)} />
+            <div className="game-showcase-nav" aria-label="Select a game" role="group">
+              {games.map((item, index) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  aria-label={item.title}
+                  aria-pressed={selected === index}
+                  onClick={() => setSelected(index)}
+                />
+              ))}
+            </div>
           </div>
         </Overlay>
       )}
