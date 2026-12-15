@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import GameCoverGrid from './components/GameCoverGrid'
 import GameShowcase from './components/GameShowcase'
 import { gameLibrary, games, type Project } from './data/site'
+import './lib/observability'
 import './styles/index.css'
 
 function GameLibraryPage() {

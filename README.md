@@ -29,6 +29,8 @@ The site is deployed on Vercel from this repository: every push to `main` builds
 
 `vercel.json` gives versioned build assets long browser caching and gives replaceable media a one-hour cache. The HTML uses Vercel's revalidation defaults. Portfolio fonts are served with the build, and the GitHub feed loads when the Updates slide comes into view.
 
+[Web Analytics](https://vercel.com/parel4/rubahanomali/analytics) and [Speed Insights](https://vercel.com/parel4/rubahanomali/speed-insights) run on production Vercel builds of the portfolio, Game Library, Downloads, and Drowned Bell case study. The main page counts as one view per visit to the document, even as the slide changes.
+
 ## The games
 
 The Games slide shows up to six covers. The [Game Library](https://rubahanomali.vercel.app/library/) lists the full collection and lets you search by title, genre, and technology. Five games launch directly in the browser, and Drowned Bell opens the Windows download library. Each game is its own repository:

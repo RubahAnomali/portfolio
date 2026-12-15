@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { downloadLibrary, drownedBell } from './data/site'
+import './lib/observability'
 import './styles/index.css'
 
 function DrownedBellPage() {
