@@ -56,14 +56,14 @@ const readCache = (): UpdateItem[] | null => {
 }
 
 /** Latest public repos for the configured GitHub user, falling back to static data. */
-export function useGithubUpdates(): { items: UpdateItem[]; live: boolean } {
+export function useGithubUpdates(enabled: boolean): { items: UpdateItem[]; live: boolean } {
   const [state, setState] = useState<{ items: UpdateItem[]; live: boolean }>(() => {
     const cached = readCache()
     return cached ? { items: cached, live: true } : { items: fallback, live: false }
   })
 
   useEffect(() => {
-    if (state.live) return
+    if (!enabled || state.live) return
     const ctrl = new AbortController()
     fetch(`https://api.github.com/users/${profile.githubUser}/repos?sort=pushed&per_page=20`, { signal: ctrl.signal })
       .then((r) => (r.ok ? (r.json() as Promise<Repo[]>) : Promise.reject(new Error(String(r.status)))))
@@ -81,8 +81,7 @@ export function useGithubUpdates(): { items: UpdateItem[]; live: boolean } {
         /* offline or rate-limited: keep static fallback */
       })
     return () => ctrl.abort()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [enabled, state.live])
 
   return state
 }

@@ -1,10 +1,16 @@
+@import '@fontsource-variable/oswald';
+@import '@fontsource-variable/cinzel';
+@import '@fontsource-variable/noto-sans';
+@import '@fontsource/share-tech-mono/latin-400.css';
+@import '@fontsource/syncopate/latin-700.css';
+
 /* ---------- Design tokens (tweak here) ---------- */
 :root {
-  --display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --display: 'Oswald Variable', 'Arial Narrow', Impact, sans-serif;
   --wide: 'Syncopate', 'Arial Black', sans-serif;
   --mono: 'Share Tech Mono', ui-monospace, Consolas, monospace;
-  --logo: 'Cinzel', Georgia, 'Times New Roman', serif;
-  --sans: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --logo: 'Cinzel Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Noto Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --ink: #151c20;
   --ink-soft: #3f4c52;

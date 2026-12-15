@@ -1,4 +1,5 @@
-import { memo, useState } from 'react'
+import { memo, useContext, useState } from 'react'
+import { ActiveContext } from '../../context/ActiveContext'
 import { isGameHref as isGame } from '../../data/site'
 import { useGithubUpdates } from '../../hooks/useGithubUpdates'
 import Clip from '../Clip'
@@ -16,7 +17,8 @@ const fmt = (d: string) => {
 }
 
 function Updates() {
-  const { items: all, live } = useGithubUpdates()
+  const onScreen = useContext(ActiveContext).has('updates')
+  const { items: all, live } = useGithubUpdates(onScreen)
   const [tab, setTab] = useState<Tab>('Latest')
   const [idx, setI] = useState(0)
   const [archive, setArchive] = useState(false)

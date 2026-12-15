@@ -27,6 +27,8 @@ Media for the games is in `public/media/games/` (one screenshot and one short cl
 
 The site is deployed on Vercel from this repository: every push to `main` builds and publishes it. The games are already built into `public/games/`, so the host only runs `npm run build`.
 
+`vercel.json` gives versioned build assets long browser caching and gives replaceable media a one-hour cache. The HTML uses Vercel's revalidation defaults. Portfolio fonts are served with the build, and the GitHub feed loads when the Updates slide comes into view.
+
 ## The games
 
 The Games slide shows up to six covers. The [Game Library](https://rubahanomali.vercel.app/library/) lists the full collection and lets you search by title, genre, and technology. Five games launch directly in the browser, and Drowned Bell opens the Windows download library. Each game is its own repository:

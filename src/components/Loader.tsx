@@ -23,7 +23,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       return
     }
     const start = performance.now()
-    const dur = 1700
+    const dur = 850
     let raf = 0
     const tick = (now: number) => {
       const t = Math.max(0, Math.min(1, (now - start) / dur)) // the first frame can be stamped just before `start`, which showed "-11%"
