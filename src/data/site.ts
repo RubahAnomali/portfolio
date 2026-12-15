@@ -85,7 +85,7 @@ export const profile = {
   codeVoice: 'Open to internships · collaborations · freelance',
   bio: [
     'I’m a Computer Science (Informatika) student at Universitas Pelita Harapan specializing in Cyber Security, with a strong focus on web development, real-time WebGL graphics, and game design. I enjoy turning complex math and system logic into responsive, interactive browser experiences.',
-    'Based in Tangerang, Indonesia, I spend my time building web applications, experimenting with shaders and game mechanics, and exploring how security fits into modern software architecture. Away from the screen I take photos around the city, mostly at night; they are on the Photography page. Currently open to internships, collaborations, and freelance projects.',
+    'Based in Tangerang, Indonesia, I spend my time building web applications, experimenting with shaders and game mechanics, and exploring how security fits into modern software architecture. Away from the screen I take photos around the city, mostly at night. You can see them under Other Projects. Currently open to internships, collaborations, and freelance projects.',
   ],
   stats: [
     { label: 'Web & Frontend', value: 88 },
@@ -160,24 +160,16 @@ export const roster: RosterEntry[] = [
   },
 ]
 
-/**
- * Sections you can switch on and off. The Photography slide (id `gallery`) shows the pictures listed in
- * `galleryTabs` below; set `gallery: false` to hide it, nav link included.
- */
-export const features = { gallery: true }
-
-const allNavItems: NavItem[] = [
+export const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
-  { id: 'drowned-bell', label: 'Drowned Bell' },
+  { id: 'games', label: 'Games' },
   { id: 'about', label: 'About' },
   { id: 'updates', label: 'Updates' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'projects', label: 'Other Projects' },
   { id: 'journey', label: 'Journey' },
-  { id: 'gallery', label: 'Photography' },
   { id: 'contact', label: 'Contact' },
 ]
-export const navItems: NavItem[] = allNavItems.filter((n) => n.id !== 'gallery' || features.gallery)
 
 export const downloadLibrary = {
   href: '/downloads/',
@@ -196,7 +188,6 @@ const buildSift = {
 export const drownedBell = {
   id: 'drowned-bell',
   title: 'Drowned Bell',
-  label: 'Featured game',
   platform: 'Version 1.0 · Unity · C# · Windows x64',
   summary: 'Descend a flooded bell tower in a four-chapter 2D action game built in Unity. Read enemy windups, swing your salvage hook and open shortcuts back to safety.',
   intro: 'A 2D action game about a salvage diver descending a flooded bell tower. I built the movement, hook combat and four-chapter campaign around one goal: make a tough fight readable enough that players know what to try on their next run.',
@@ -314,7 +305,7 @@ export const projects: Project[] = [
     tags: ['Unity', 'C#', 'Pixel art', 'FSM'],
     links: [
       { label: downloadLibrary.linkLabel, href: downloadLibrary.href },
-      { label: 'Overview', href: '#drowned-bell' },
+      { label: 'Development case study', href: drownedBell.caseStudy },
       { label: 'Source', href: drownedBell.source },
     ],
     featured: true,

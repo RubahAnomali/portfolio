@@ -12,7 +12,9 @@ export function useHashSync(ids: string[], active: string) {
   useEffect(() => {
     mountedAt.current = performance.now()
     window.history.scrollRestoration = 'manual'
-    const id = window.location.hash.slice(1)
+    const hash = window.location.hash.slice(1)
+    const id = hash === 'drowned-bell' ? 'games' : hash === 'gallery' ? 'projects' : hash
+    if (id !== hash) window.history.replaceState(null, '', `#${id}`)
     const el = id && ids.includes(id) ? document.getElementById(id) : null
     if (el) window.scrollTo(0, Math.min(el.offsetTop, document.documentElement.scrollHeight - window.innerHeight))
   }, [ids])

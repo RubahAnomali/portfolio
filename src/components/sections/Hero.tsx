@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react'
-import { drownedBell, isFeatured, isPlayable, profile, projects as allProjects } from '../../data/site'
+import { isFeatured, isPlayable, profile, projects as allProjects } from '../../data/site'
 import Clip from '../Clip'
 import Slide from '../Slide'
 
@@ -71,10 +71,10 @@ function Hero() {
           </a>
         )}
         <div className="store-row">
-          <a className="store store-sm" href={`#${drownedBell.id}`}>
+          <a className="store store-sm" href="#games">
             <span>
-              <small>{drownedBell.label}</small>
-              <strong>{drownedBell.title}</strong>
+              <small>Browse library</small>
+              <strong>Games</strong>
             </span>
           </a>
           <a className="store store-sm" href={`https://github.com/${profile.githubUser}`} target="_blank" rel="noreferrer">

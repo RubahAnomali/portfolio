@@ -1,13 +1,11 @@
 import { memo, useState } from 'react'
 import { galleryTabs, photographyHref } from '../../data/site'
-import Slide from '../Slide'
 
 function Gallery() {
   const [tab, setTab] = useState(galleryTabs[0].id)
   const [switched, setSwitched] = useState(false)
   const cur = galleryTabs.find((t) => t.id === tab) ?? galleryTabs[0]
   return (
-    <Slide id="gallery" title="Photography" className="slide-pale slide-gallery">
       <div className="gallery">
         <div className="tabs enter" data-enter="up" role="group" aria-label="Photography categories">
           {galleryTabs.map((t) => (
@@ -39,7 +37,6 @@ function Gallery() {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
-    </Slide>
   )
 }
 

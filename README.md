@@ -29,7 +29,7 @@ The site is deployed on Vercel from this repository: every push to `main` builds
 
 ## The games
 
-Five games are playable in the browser from the Projects slide, and a sixth is a Unity game for Windows. Each one is its own repository:
+The Games slide opens details when a cover is selected. Five games launch directly in the browser, and Drowned Bell opens the Windows download library. Each game is its own repository:
 
 - [Breach Protocol](https://github.com/RubahAnomali/breach-protocol): turn-based tactics
 - [Cyber-Parry Arena](https://github.com/RubahAnomali/cyber-parry-arena): top-down arena action

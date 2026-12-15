@@ -11,7 +11,7 @@ function DownloadsPage() {
   return (
     <div className="game-page case-study download-library">
       <header className="game-header">
-        <a className="case-source" href="/#projects">← Back to portfolio</a>
+        <a className="case-source" href="/#games">← Back to games</a>
       </header>
 
       <main>

@@ -3016,3 +3016,155 @@ html.is-moving .hero-bands span::after {
     font-size: 1rem;
   }
 }
+
+/* ---------- Games library and other projects ---------- */
+.game-library,
+.other-projects {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+.library-title {
+  margin-bottom: 0.85rem;
+  font: 700 clamp(2rem, 4.5vw, 4rem) / 1.08 var(--display);
+}
+.game-covers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1.2vw, 1rem);
+  padding: 0.35rem;
+}
+.game-covers button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink-soft);
+  color: #fff;
+  aspect-ratio: 16 / 10;
+  max-height: 16svh;
+  transition: transform 180ms var(--std), box-shadow 180ms var(--std);
+}
+.game-covers img,
+.library-detail > img,
+.tool-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.game-covers button span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.35rem;
+  background: rgb(7 10 12 / 0.88);
+  font: 500 0.95rem / 1.15 var(--display);
+  opacity: 0;
+  transition: opacity 180ms var(--std);
+}
+.game-covers button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  box-shadow: 0 0 0 2px currentColor;
+  color: var(--ink);
+}
+.game-covers button:is(:hover, :focus-visible, [aria-pressed='true']) span {
+  color: #fff;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .game-covers button:hover { transform: translateY(-0.2rem); }
+}
+.library-hint {
+  color: var(--ink-soft);
+  margin: 0.65rem 0.35rem 0;
+}
+.library-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.65rem);
+  margin-top: clamp(0.7rem, 2vh, 1.25rem);
+  padding: clamp(0.65rem, 2vw, 1.25rem);
+  border: 1px solid var(--ink-soft);
+  animation: library-detail-in 220ms var(--std) both;
+}
+@keyframes library-detail-in {
+  from { opacity: 0; transform: translateY(0.35rem); }
+}
+.library-detail > img {
+  height: auto;
+  max-height: 31svh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--night);
+}
+.library-detail h3,
+.tool-cards h3 {
+  margin-block: 0.25rem 0.45rem;
+  font: 600 clamp(1.4rem, 2.5vw, 2.15rem) / 1.15 var(--display);
+}
+.library-detail .case-actions {
+  align-items: center;
+}
+.library-detail :is(.case-primary, .case-source) {
+  margin-top: 0.35rem;
+}
+.other-projects > .library-title {
+  text-align: center;
+}
+.tool-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.tool-cards article {
+  padding: clamp(0.85rem, 1.6vw, 1.25rem);
+  border: 1px solid var(--ink-soft);
+}
+.tool-cover {
+  position: relative;
+  height: clamp(5rem, 24svh, 13rem);
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+.tool-cover img,
+.tool-cover video {
+  object-fit: contain;
+}
+.other-projects .gallery {
+  width: min(100%, 55rem, calc((100svh - 17rem) * 2.25));
+}
+@media (max-width: 960px) {
+  .game-covers {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(8.5rem, 33vw, 13rem);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .game-covers li {
+    scroll-snap-align: start;
+  }
+  .game-covers button {
+    max-height: none;
+  }
+  .other-projects .gallery {
+    width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .library-detail,
+  .tool-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .library-detail > img {
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .library-detail,
+  .game-covers button,
+  .game-covers button span {
+    animation: none;
+    transition: none;
+  }
+}

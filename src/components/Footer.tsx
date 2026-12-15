@@ -18,7 +18,8 @@ function Footer() {
           </a>
         </li>
         <li>
-          <a href="#projects">Projects</a>
+          <a href="#games">Games</a>
+          <a href="#projects">Other Projects</a>
         </li>
         <li>
           <a href={`mailto:${profile.email}`} onClick={openMail(profile.email)}>

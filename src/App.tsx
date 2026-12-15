@@ -5,8 +5,7 @@ import Loader from './components/Loader'
 import Nav from './components/Nav'
 import About from './components/sections/About'
 import Contact from './components/sections/Contact'
-import DrownedBell from './components/sections/DrownedBell'
-import Gallery from './components/sections/Gallery'
+import Games from './components/sections/Games'
 import Hero from './components/sections/Hero'
 import Journey from './components/sections/Journey'
 import Projects from './components/sections/Projects'
@@ -14,7 +13,7 @@ import Skills from './components/sections/Skills'
 import Updates from './components/sections/Updates'
 import SocialRail from './components/SocialRail'
 import { ActiveContext } from './context/ActiveContext'
-import { features, navItems } from './data/site'
+import { navItems } from './data/site'
 import { useActiveSection } from './hooks/useActiveSection'
 import { useHashSync } from './hooks/useHashSync'
 import { usePageScroll } from './hooks/usePageScroll'
@@ -42,13 +41,12 @@ export default function App() {
         <div id="flow" className="page-flow">
         <main id="main">
           <Hero />
-          <DrownedBell />
+          <Games />
           <About />
           <Updates />
           <Skills />
           <Projects />
           <Journey />
-          {features.gallery && <Gallery />}
           <Contact />
         </main>
         <Footer />
