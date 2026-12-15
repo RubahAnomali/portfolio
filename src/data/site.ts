@@ -168,7 +168,7 @@ export const features = { gallery: true }
 
 const allNavItems: NavItem[] = [
   { id: 'home', label: 'Home' },
-  { id: 'drowned-bell', label: 'Case Study' },
+  { id: 'drowned-bell', label: 'Drowned Bell' },
   { id: 'about', label: 'About' },
   { id: 'updates', label: 'Updates' },
   { id: 'skills', label: 'Skills' },
@@ -196,7 +196,7 @@ const buildSift = {
 export const drownedBell = {
   id: 'drowned-bell',
   title: 'Drowned Bell',
-  label: 'Featured game · Case study',
+  label: 'Featured game',
   platform: 'Version 1.0 · Unity · C# · Windows x64',
   summary: 'Descend a flooded bell tower in a four-chapter 2D action game built in Unity. Read enemy windups, swing your salvage hook and open shortcuts back to safety.',
   intro: 'A 2D action game about a salvage diver descending a flooded bell tower. I built the movement, hook combat and four-chapter campaign around one goal: make a tough fight readable enough that players know what to try on their next run.',
@@ -314,7 +314,7 @@ export const projects: Project[] = [
     tags: ['Unity', 'C#', 'Pixel art', 'FSM'],
     links: [
       { label: downloadLibrary.linkLabel, href: downloadLibrary.href },
-      { label: 'Case study', href: '#drowned-bell' },
+      { label: 'Overview', href: '#drowned-bell' },
       { label: 'Source', href: drownedBell.source },
     ],
     featured: true,
