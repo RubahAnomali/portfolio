@@ -23,6 +23,10 @@ export interface Project {
   links: { label: string; href: string }[]
   /** Optional screenshot in /public, e.g. '/projects/ledgerly.jpg'. Falls back to the gradient. */
   image?: string
+  /** Additional gameplay stills for the game detail panel. */
+  screenshots?: readonly string[]
+  /** Focal point of the gameplay image when cropped into a portrait cover. */
+  coverFocus?: string
   /** Optional short muted loop in /public (mp4). Plays on the selected Projects card; `image` stays as the poster. */
   video?: string
   /** Optional square cut of the clip for the Projects card, e.g. one that follows the player. Falls back to `video`. */
@@ -301,7 +305,7 @@ export const projects: Project[] = [
     title: 'Drowned Bell',
     kind: 'Unity game',
     year: 'Dec 2026',
-    summary: 'A 2D soulslike made in Unity, four chapters long. A salvage diver silences the Undertoll, follows the pressure mains through the Sluice Works to the Pump Warden, descends into the Sounding Archive to face the Archivist of Depths, then reverses the tide in the Tidal Engine against the Tidekeeper and walks out into the morning. Heavy hits, delayed swings and bosses that fight in a different order every run. Progress saves at every lamp.',
+    summary: drownedBell.summary,
     tags: ['Unity', 'C#', 'Pixel art', 'FSM'],
     links: [
       { label: downloadLibrary.linkLabel, href: downloadLibrary.href },
@@ -311,6 +315,11 @@ export const projects: Project[] = [
     featured: true,
     cover: 'linear-gradient(135deg, #0b0f14, #2f4b55 55%, #d79a3b)',
     image: drownedBell.cover,
+    screenshots: [
+      '/media/projects/drowned-bell/dispatch-vault.webp',
+      '/media/projects/drowned-bell/15_boss_slam_windup.webp',
+    ],
+    coverFocus: '70% center',
     video: '/media/games/drowned-bell.mp4',
   },
   {
@@ -325,6 +334,8 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #14171b, #3d4a56 55%, #c0392b)',
     image: '/media/games/breach-protocol.jpg',
+    screenshots: ['/media/games/screenshots/breach-protocol-2.webp', '/media/games/screenshots/breach-protocol-6.webp'],
+    coverFocus: '28% center',
     video: '/media/games/breach-protocol.mp4',
   },
   {
@@ -339,6 +350,8 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #0a0e22, #1fb5d6 55%, #d63ad0)',
     image: '/media/games/cyber-parry-arena.jpg',
+    screenshots: ['/media/games/screenshots/cyber-parry-arena-2.webp', '/media/games/screenshots/cyber-parry-arena-6.webp'],
+    coverFocus: '90% center',
     video: '/media/games/cyber-parry-arena.mp4',
     cardVideo: '/media/games/cyber-parry-arena-card.mp4',
   },
@@ -354,6 +367,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #2a2a2d, #c4562a 55%, #f4c28f)',
     image: '/media/games/kinetic-courier.jpg',
+    screenshots: ['/media/games/screenshots/kinetic-courier-2.webp', '/media/games/screenshots/kinetic-courier-6.webp'],
     video: '/media/games/kinetic-courier.mp4',
   },
   {
@@ -368,6 +382,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #0a2a5e, #2a6fd6 55%, #e8c25a)',
     image: '/media/games/slingshot-salvage.jpg',
+    screenshots: ['/media/games/screenshots/slingshot-salvage-2.webp', '/media/games/screenshots/slingshot-salvage-6.webp'],
     video: '/media/games/slingshot-salvage.mp4',
   },
   {
@@ -382,6 +397,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #0a1014, #2c6f66 55%, #ff5a3c)',
     image: '/media/games/packet-ghost.jpg',
+    screenshots: ['/media/games/screenshots/packet-ghost-2.webp', '/media/games/screenshots/packet-ghost-6.webp'],
     video: '/media/games/packet-ghost.mp4',
   },
   {

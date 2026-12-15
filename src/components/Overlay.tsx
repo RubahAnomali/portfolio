@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 
 interface Props {
   title: string
+  className?: string
   onClose: () => void
   children: ReactNode
 }
@@ -14,7 +15,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  * Modal dialog: Esc or backdrop closes, Tab stays inside, focus returns to the opener,
  * and the one-slide-per-wheel behaviour is paused while it is open.
  */
-export default function Overlay({ title, onClose, children }: Props) {
+export default function Overlay({ title, className = '', onClose, children }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
   useEffect(() => {
@@ -56,7 +57,7 @@ export default function Overlay({ title, onClose, children }: Props) {
   }, [])
 
   return createPortal(
-    <div className="overlay" role="dialog" aria-modal="true" aria-label={title} ref={ref} onMouseDown={(e) => e.target === e.currentTarget && close.current()}>
+    <div className={`overlay ${className}`} role="dialog" aria-modal="true" aria-label={title} ref={ref} onMouseDown={(e) => e.target === e.currentTarget && close.current()}>
       <div className="overlay-frame">
         <i className="overlay-mark m-tl" aria-hidden="true" />
         <i className="overlay-mark m-tr" aria-hidden="true" />
