@@ -104,7 +104,7 @@ function Games() {
   )
 
   return (
-    <Slide id="games" title="Games" className="slide-pale">
+    <Slide id="games" title="Games" className="slide-pale slide-games">
       <div className="game-library enter" data-enter="up">
         <p className="library-title" aria-hidden="true">Games</p>
         <ul className="game-covers" aria-label="Game covers">

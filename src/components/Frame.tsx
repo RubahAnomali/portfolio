@@ -12,11 +12,13 @@ export default function Frame({ active }: { active: string }) {
         <i className="frame-sq frame-sq-bottom" />
       </div>
       {next && (
-        <a className="scroll-cue" href={`#${next.id}`}>
-          <span>Scroll</span>
-          <i aria-hidden="true" />
-          <span className="sr-only"> to {next.label}</span>
-        </a>
+        <div className="scroll-guide">
+          <a className="scroll-cue" href={`#${next.id}`}>
+            <span>Scroll</span>
+            <i aria-hidden="true" />
+            <span className="sr-only"> to {next.label}</span>
+          </a>
+        </div>
       )}
     </>
   )
