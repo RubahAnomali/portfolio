@@ -23,6 +23,8 @@ export interface Project {
   links: { label: string; href: string }[]
   /** Optional screenshot in /public, e.g. '/projects/ledgerly.jpg'. Falls back to the gradient. */
   image?: string
+  /** Portrait artwork for the Games library. */
+  posterImage?: string
   /** Additional gameplay stills for the game detail panel. */
   screenshots?: readonly string[]
   /** Focal point of the gameplay image when cropped into a portrait cover. */
@@ -315,6 +317,7 @@ export const projects: Project[] = [
     featured: true,
     cover: 'linear-gradient(135deg, #0b0f14, #2f4b55 55%, #d79a3b)',
     image: drownedBell.cover,
+    posterImage: '/media/games/covers/drowned-bell.webp',
     screenshots: [
       '/media/projects/drowned-bell/dispatch-vault.webp',
       '/media/projects/drowned-bell/15_boss_slam_windup.webp',
@@ -334,6 +337,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #14171b, #3d4a56 55%, #c0392b)',
     image: '/media/games/breach-protocol.jpg',
+    posterImage: '/media/games/covers/breach-protocol.webp',
     screenshots: ['/media/games/screenshots/breach-protocol-2.webp', '/media/games/screenshots/breach-protocol-6.webp'],
     coverFocus: '28% center',
     video: '/media/games/breach-protocol.mp4',
@@ -350,6 +354,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #0a0e22, #1fb5d6 55%, #d63ad0)',
     image: '/media/games/cyber-parry-arena.jpg',
+    posterImage: '/media/games/covers/cyber-parry-arena.webp',
     screenshots: ['/media/games/screenshots/cyber-parry-arena-2.webp', '/media/games/screenshots/cyber-parry-arena-6.webp'],
     coverFocus: '90% center',
     video: '/media/games/cyber-parry-arena.mp4',
@@ -367,6 +372,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #2a2a2d, #c4562a 55%, #f4c28f)',
     image: '/media/games/kinetic-courier.jpg',
+    posterImage: '/media/games/covers/kinetic-courier.webp',
     screenshots: ['/media/games/screenshots/kinetic-courier-2.webp', '/media/games/screenshots/kinetic-courier-6.webp'],
     video: '/media/games/kinetic-courier.mp4',
   },
@@ -382,6 +388,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #0a2a5e, #2a6fd6 55%, #e8c25a)',
     image: '/media/games/slingshot-salvage.jpg',
+    posterImage: '/media/games/covers/slingshot-salvage.webp',
     screenshots: ['/media/games/screenshots/slingshot-salvage-2.webp', '/media/games/screenshots/slingshot-salvage-6.webp'],
     video: '/media/games/slingshot-salvage.mp4',
   },
@@ -397,6 +404,7 @@ export const projects: Project[] = [
     ],
     cover: 'linear-gradient(135deg, #0a1014, #2c6f66 55%, #ff5a3c)',
     image: '/media/games/packet-ghost.jpg',
+    posterImage: '/media/games/covers/packet-ghost.webp',
     screenshots: ['/media/games/screenshots/packet-ghost-2.webp', '/media/games/screenshots/packet-ghost-6.webp'],
     video: '/media/games/packet-ghost.mp4',
   },

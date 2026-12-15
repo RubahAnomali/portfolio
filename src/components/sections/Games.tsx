@@ -90,10 +90,15 @@ function Games() {
                 type="button"
                 aria-label={item.title}
                 aria-haspopup="dialog"
+                data-featured={item.featured || undefined}
                 onClick={() => setSelected(index)}
                 style={{ background: item.cover }}
               >
-                {item.image && <img src={item.image} alt="" width="960" height="540" style={{ objectPosition: item.coverFocus }} />}
+                {item.posterImage ? (
+                  <img src={item.posterImage} alt="" width="480" height="720" />
+                ) : item.image && (
+                  <img src={item.image} alt="" width="960" height="540" style={{ objectPosition: item.coverFocus }} />
+                )}
                 <span aria-hidden="true">{item.title}</span>
               </button>
             </li>

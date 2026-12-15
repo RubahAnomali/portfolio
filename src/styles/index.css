@@ -3068,6 +3068,14 @@ html.is-moving .hero-bands span::after {
   font: 600 clamp(1rem, 1.8vw, 1.65rem) / 1.1 var(--display);
   text-shadow: 0 1px 3px #000;
 }
+.game-covers button[data-featured='true'] {
+  border-color: #ad9161;
+}
+.game-covers button[data-featured='true'] span {
+  color: #ffe3ad;
+  font-family: var(--logo);
+  font-weight: 700;
+}
 .game-covers button:is(:hover, :focus-visible) {
   border-color: var(--teal-bright);
   outline-offset: 3px;
