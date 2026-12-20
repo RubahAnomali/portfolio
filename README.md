@@ -50,7 +50,7 @@ npm run sync:games
 
 ## Other projects
 
-- [BuildSift](https://github.com/RubahAnomali/buildsift) filters selected third-party ad requests and compares page transfer sizes. The desktop release candidate is available for Chromium and Firefox.
+- [BuildSift 0.3.1](https://github.com/RubahAnomali/buildsift/releases/tag/v0.3.1) filters selected third-party ad requests and compares page transfer sizes. The desktop release includes a Chromium build and a temporary Firefox preview.
 - [patchlint](https://pypi.org/project/patchlint/) is a security linter for Dockerfiles, GitHub Actions workflows and Docker Compose. Version 0.7.0 adds pre-commit integration and severity filtering.
 
 ## Live updates

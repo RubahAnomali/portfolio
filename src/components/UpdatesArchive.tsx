@@ -58,7 +58,7 @@ export default function UpdatesArchive({ items, onClose }: { items: UpdateItem[]
         <ul className="archive-list">
           {shown.map((u) => (
             <li key={u.href + u.title}>
-              <a href={u.href} target="_blank" rel="noreferrer">
+              <a href={u.releaseHref ?? u.href} target="_blank" rel="noreferrer">
                 <span className="archive-thumb" style={{ background: u.cover }} aria-hidden="true" />
                 <span className="archive-text">
                   <small>

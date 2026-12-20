@@ -65,6 +65,9 @@ function DrownedBellPage() {
             ))}
           </div>
           <p className="case-playtest">{drownedBell.playtest}</p>
+          <p className="case-playtest">
+            {drownedBell.qaSummary} <a className="case-source" href={drownedBell.qaReport}>Read the Windows QA report</a>.
+          </p>
         </section>
       </main>
     </div>

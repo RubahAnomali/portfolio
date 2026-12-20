@@ -32,7 +32,7 @@ function Updates() {
     <Slide id="updates" title="Updates" className="slide-pale">
       <div className="updates">
         <div className="feature enter" data-enter="left" role="group" aria-roledescription="carousel" aria-label="Featured updates">
-          <a href={cur.href} target="_blank" rel="noreferrer" className="feature-card" style={{ background: cur.image ? `url(${cur.image}) center/cover` : cur.cover }}>
+          <a href={cur.releaseHref ?? cur.href} target="_blank" rel="noreferrer" className="feature-card" style={{ background: cur.image ? `url(${cur.image}) center/cover` : cur.cover }}>
             {cur.video && <Clip key={cur.video} slide="updates" src={cur.video} poster={cur.image} className="feature-video" />}
             <span className="feature-bar">
               <span className="feature-title">{cur.title}</span>
@@ -71,7 +71,7 @@ function Updates() {
             {list.length === 0 && <li className="latest-empty">Nothing here yet.</li>}
             {list.map((u, n) => (
               <li key={u.title}>
-                <a href={u.href} target="_blank" rel="noreferrer" onMouseEnter={() => setI(n)} onFocus={() => setI(n)} aria-current={n === i ? 'true' : undefined}>
+                <a href={u.releaseHref ?? u.href} target="_blank" rel="noreferrer" onMouseEnter={() => setI(n)} onFocus={() => setI(n)} aria-current={n === i ? 'true' : undefined}>
                   <span className="latest-title">{u.title}</span>
                   <time>{fmt(u.date)}</time>
                 </a>
