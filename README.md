@@ -1,6 +1,6 @@
 # Portfolio
 
-The personal portfolio of **RubahAnomali**: web and game developer, cyber security student. A single page of full-screen slides, with dark and light themes, five games you can play in the browser, a Unity game, and a photography gallery.
+The personal portfolio of **RubahAnomali**, web and game developer and cyber security student. The home page uses full-screen slides with dark and light themes. The portfolio includes a searchable game library, Windows downloads, a development case study, open-source tools, and a photography gallery.
 
 **Live site: [rubahanomali.vercel.app](https://rubahanomali.vercel.app)**
 
@@ -19,9 +19,9 @@ npm run lint
 
 Everything you read on the site lives in [`src/data/site.ts`](src/data/site.ts): the profile and bio, social links, projects, updates, skills and the build log. Styles are in `src/styles/index.css`.
 
-The Photography slide shows the pictures listed in `galleryTabs` in `site.ts`; the files are in `public/media/photos/` (about 960 px wide, no metadata) and a tile can set a `focus` to choose where its 16:9 crop sits. Its "More" button goes to the Instagram account the pictures come from.
+The Photography tab under Other Projects shows the pictures listed in `galleryTabs` in `site.ts`. The files are in `public/media/photos/`. Use a tile's `focus` to position its 16:9 crop. The gallery links to the photography account on Instagram.
 
-Media for the games is in `public/media/games/` (one screenshot and one short clip per game, set through `image` and `video` in `site.ts`); other projects use `public/media/projects/`. A game can also have a square `cardVideo` for the Projects card; Cyber-Parry Arena's follows the player. The share-preview image is `public/og.jpg` (1200×630), referenced from the meta tags in `index.html`.
+Game media lives in `public/media/games/`, including portrait covers, gameplay stills, and clips. Project media and additional Drowned Bell screenshots are in `public/media/projects/`. The share-preview image is `public/og.jpg` (1200×630) and is referenced from `index.html`.
 
 ## Hosting
 
@@ -35,12 +35,12 @@ The site is deployed on Vercel from this repository: every push to `main` builds
 
 The Games slide shows up to six covers. The [Game Library](https://rubahanomali.vercel.app/library/) lists the full collection and lets you search by title, genre, and technology. Five games launch directly in the browser, and Drowned Bell opens the Windows download library. Each game is its own repository:
 
-- [Breach Protocol](https://github.com/RubahAnomali/breach-protocol): turn-based tactics
-- [Cyber-Parry Arena](https://github.com/RubahAnomali/cyber-parry-arena): top-down arena action
-- [Kinetic Courier](https://github.com/RubahAnomali/kinetic-courier): first-person grapple-hook time trial
-- [Slingshot Salvage](https://github.com/RubahAnomali/slingshot-salvage): orbital physics
-- [Packet Ghost](https://github.com/RubahAnomali/packet-ghost): real-time network stealth
-- [Drowned Bell](https://rubahanomali.vercel.app/downloads/) — 2D soulslike made in Unity. The Game Downloads library links to its Windows build, release notes and development case study.
+- **Drowned Bell** — 2D action game made in Unity. [Windows download](https://rubahanomali.vercel.app/downloads/#drowned-bell) · [Development case study](https://rubahanomali.vercel.app/drowned-bell/#development) · [Source](https://github.com/RubahAnomali/drowned-bell)
+- **Breach Protocol** — turn-based tactics. [Play](https://rubahanomali.vercel.app/games/breach-protocol/) · [Source](https://github.com/RubahAnomali/breach-protocol)
+- **Cyber-Parry Arena** — top-down arena action. [Play](https://rubahanomali.vercel.app/games/cyber-parry-arena/) · [Source](https://github.com/RubahAnomali/cyber-parry-arena)
+- **Kinetic Courier** — first-person grapple-hook time trial. [Play](https://rubahanomali.vercel.app/games/kinetic-courier/) · [Source](https://github.com/RubahAnomali/kinetic-courier)
+- **Slingshot Salvage** — orbital physics. [Play](https://rubahanomali.vercel.app/games/slingshot-salvage/) · [Source](https://github.com/RubahAnomali/slingshot-salvage)
+- **Packet Ghost** — real-time network stealth. [Play](https://rubahanomali.vercel.app/games/packet-ghost/) · [Source](https://github.com/RubahAnomali/packet-ghost)
 
 The five browser games' production builds are copied into `public/games/<name>/` so the site can host them. To refresh them, clone the repos into a folder named `game dev porto/` next to `package.json` and run:
 
@@ -51,7 +51,7 @@ npm run sync:games
 ## Other projects
 
 - [BuildSift 0.3.1](https://github.com/RubahAnomali/buildsift/releases/tag/v0.3.1) filters selected third-party ad requests and compares page transfer sizes. The desktop release includes a Chromium build and a temporary Firefox preview.
-- [patchlint](https://pypi.org/project/patchlint/) is a security linter for Dockerfiles, GitHub Actions workflows and Docker Compose. Version 0.7.0 adds pre-commit integration and severity filtering.
+- [patchlint](https://pypi.org/project/patchlint/) is a security linter for Dockerfiles, GitHub Actions workflows and Docker Compose. [Version 0.7.0](https://github.com/RubahAnomali/patchlint/releases/tag/v0.7.0) adds pre-commit integration and severity filtering.
 
 ## Live updates
 

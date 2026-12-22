@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { downloadableGames, downloadLibrary } from './data/site'
+import { downloadableGames, downloadLibrary, gameLibrary } from './data/site'
 import './lib/observability'
 import './styles/index.css'
 
@@ -12,7 +12,8 @@ function DownloadsPage() {
   return (
     <div className="game-page case-study download-library">
       <header className="game-header">
-        <a className="case-source" href="/#games">← Back to games</a>
+        <a className="case-source" href={gameLibrary.href}>← {gameLibrary.title}</a>
+        <a className="case-source" href="/#games">Back to portfolio</a>
       </header>
 
       <main>

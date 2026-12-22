@@ -149,7 +149,7 @@ export const roster: RosterEntry[] = [
     blurb: 'Shaders, real-time graphics and game mechanics.',
     bio: [
       'Real-time WebGL graphics, shaders and game mechanics are where I spend most of my free time.',
-      'Six games so far, five of them playable in the browser: tactical, action, 3D, physics and network stealth, all drawn procedurally with synthesised audio. The sixth is a Unity soulslike for Windows.',
+      'My five browser games use procedural visuals and synthesised audio. My Unity project, Drowned Bell, is a four-chapter 2D action game with a downloadable Windows build.',
     ],
     stats: [{ label: 'Game Dev & WebGL', value: 85 }],
   },

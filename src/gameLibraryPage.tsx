@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import GameCoverGrid from './components/GameCoverGrid'
 import GameShowcase from './components/GameShowcase'
-import { gameLibrary, games, type Project } from './data/site'
+import { downloadLibrary, gameLibrary, games, type Project } from './data/site'
 import './lib/observability'
 import './styles/index.css'
 
@@ -18,6 +18,7 @@ function GameLibraryPage() {
     <div className="full-library">
       <header className="game-header">
         <a className="case-source" href="/#games">← Back to portfolio</a>
+        <a className="case-source" href={downloadLibrary.href}>{downloadLibrary.title}</a>
       </header>
       <main>
         <div className="full-library-heading">
