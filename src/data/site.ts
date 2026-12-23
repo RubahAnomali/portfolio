@@ -195,6 +195,8 @@ const buildSift = {
   version: '0.3.1',
   source: 'https://github.com/RubahAnomali/buildsift',
   release: 'https://github.com/RubahAnomali/buildsift/releases/tag/v0.3.1',
+  firefox: 'https://addons.mozilla.org/en-US/firefox/addon/buildsift-ad-blocker-page-size/',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/lenbjlabfigmcijljnhbidcbnfacailc',
   cover: 'linear-gradient(135deg, #0d252d, #12383b)',
   image: '/media/projects/buildsift.webp',
 }
@@ -439,10 +441,12 @@ export const projects: Project[] = [
     title: 'BuildSift',
     kind: 'Browser extension',
     year: 'Dec 2026',
-    summary: `Block selected third-party ad requests, pause blocking per site and compare page transfer sizes against a saved measurement. Version ${buildSift.version} is available for Chromium and as a temporary Firefox preview.`,
+    summary: `Block selected third-party ad requests, pause blocking per site and compare page transfer sizes against a saved measurement. Version ${buildSift.version} is available on Firefox Add-ons and Microsoft Edge Add-ons.`,
     tags: ['JavaScript', 'WebExtensions', 'Chromium', 'Firefox'],
     links: [
-      { label: 'Desktop release', href: buildSift.release },
+      { label: 'Add to Firefox', href: buildSift.firefox },
+      { label: 'Get for Edge', href: buildSift.edge },
+      { label: 'GitHub release', href: buildSift.release },
       { label: 'Source', href: buildSift.source },
     ],
     cover: buildSift.cover,
@@ -464,7 +468,7 @@ export const chapters: Chapter[] = [
     period: 'Dec 2026',
     role: 'BuildSift',
     company: 'Browser extension · Chromium, Firefox',
-    points: ['Built per-site controls for third-party request blocking and a popup to inspect and compare page transfer sizes.', `Released ${buildSift.version} for Chromium and as a Firefox preview. The optional Skip Ad button acts on visible player controls when clicked.`],
+    points: ['Built per-site controls for third-party request blocking and a popup to inspect and compare page transfer sizes.', `Published ${buildSift.version} on Firefox Add-ons and Microsoft Edge Add-ons. The optional Skip Ad button acts on visible player controls when clicked.`],
     image: buildSift.image,
   },
   {
